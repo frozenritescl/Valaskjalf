@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frozen Rites</title>
+<meta name="description" content="Frozen Rites: Ritual diario de metal, conciertos en Chile y comunidad de tiendas de la escena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Special+Elite&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#3c3b39}
+a{color:#1c1c1b;text-decoration:underline}a:hover{color:#55534f}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div style="min-height: 100vh; background: #3c3b39; padding: 20px 14px; box-sizing: border-box; font-family: 'Special Elite', 'Courier New', monospace; color: #2b2b29; font-size: 16px; line-height: 1.6">
+<div style="max-width: 1180px; margin: 0 auto; background: #cfcdc8; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 70px rgba(0,0,0,0.45), 0 0 0 1px #000; padding: 22px 26px 28px">
+
+<header style="background: #0a0a0a; color: #e6e4df; padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<button onClick="{{ goInicio }}" aria-label="Frozen Rites, inicio" style="background: none; border: none; color: #e6e4df; padding: 0; display: flex; align-items: baseline; gap: 14px; min-height: 44px">
+<span style="font-family: 'Special Elite', monospace; font-size: 20px; letter-spacing: 0.32em">FROZEN RITES</span>
+<span style="font-family: 'Special Elite', monospace; font-size: 12px; letter-spacing: 0.25em; color: #a9a7a2">RITUAL DIARIO</span>
+</button>
+<nav aria-label="Secciones" style="display: flex; flex-wrap: wrap; gap: 2px; align-items: center">
+<sc-for list="{{ nav }}" as="item" hint-placeholder-count="7">
+<button onClick="{{ item.pick }}" style="{{ item.style }}">{{ item.label }}</button>
+</sc-for>
+<span style="font-family: UnifrakturMaguntia, serif; font-size: 26px; margin-left: 10px">Zine</span>
+</nav>
+</header>
+
+<p style="margin: 10px 0 0; font-size: 12px; letter-spacing: 0.12em; color: #55534f; text-align: center">MAQUETA · NADA DE ESTO ESTÁ PUBLICADO · LO QUE DICE EJEMPLO O VA ENTRE [CORCHETES] ES DE MUESTRA</p>
+
+<main style="padding: 28px 6px 12px">
+
+<sc-if value="{{ showInicio }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 44px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; letter-spacing: 0.4em">METAL DESDE CHILE</p>
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 104px; line-height: 0.95; font-weight: 400; color: #141413">Frozen Rites</h1>
+<p style="margin: 0; max-width: 580px; font-size: 17px">Un disco por Ritual, los conciertos que se vienen en Chile y una comunidad de tiendas de la escena que se apoyan entre ellas.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+<button onClick="{{ goRituales }}" style="background: #141413; color: #e6e4df; border: none; padding: 12px 22px; font-size: 14px; letter-spacing: 0.2em; min-height: 44px">ENTRAR A LOS RITUALES</button>
+<button onClick="{{ goComunidad }}" style="background: transparent; color: #141413; border: 2px solid #141413; padding: 10px 20px; font-size: 14px; letter-spacing: 0.2em; min-height: 44px">LA COMUNIDAD</button>
+</div>
+</div>
+<div style="flex: 0 0 auto; transform: rotate(-4deg); border: 3px double #3a3a38; padding: 10px 22px; text-align: center; color: #3a3a38">
+<div style="font-size: 13px; letter-spacing: 0.45em">RITUAL</div>
+<div style="font-family: 'IM Fell English', serif; font-size: 72px; line-height: 1">IX</div>
+<div style="font-size: 12px; letter-spacing: 0.3em">EL ÚLTIMO</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span style="background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">TIENDA DESTACADA</span>
+<span style="color: #55534f; font-size: 13px">Banner que rota entre las tiendas de la comunidad</span>
+</div>
+<div style="position: relative; background: #1c1c1b; color: #e6e4df; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; box-shadow: 4px 4px 0 #8f8d89">
+<div style="position: absolute; top: -12px; left: 40px; width: 110px; height: 26px; background: rgba(170,168,163,0.75); transform: rotate(-6deg)"></div>
+<div style="position: absolute; bottom: -12px; right: 60px; width: 110px; height: 26px; background: rgba(170,168,163,0.75); transform: rotate(5deg)"></div>
+<div style="flex: 0 0 116px; height: 116px; border: 2px solid #e6e4df; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: UnifrakturMaguntia, serif; font-size: 58px">{{ banner.initial }}</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span style="background: #e6e4df; color: #141413; font-size: 12px; padding: 1px 8px; letter-spacing: 0.15em">EJEMPLO</span>
+<span style="font-size: 13px; letter-spacing: 0.2em; color: #c8c6c1">{{ banner.rubroUp }} · {{ banner.comunaUp }}</span>
+</div>
+<p style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 50px; line-height: 1">{{ banner.name }}</p>
+<p style="margin: 0; color: #c8c6c1">{{ banner.tagline }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end">
+<button onClick="{{ openBanner }}" style="background: #e6e4df; color: #141413; border: none; padding: 11px 18px; font-size: 13px; letter-spacing: 0.2em; min-height: 44px">VER TIENDA</button>
+<div style="display: flex; gap: 6px">
+<button onClick="{{ prevBanner }}" aria-label="Tienda anterior" style="background: transparent; border: 1px solid #a9a7a2; color: #e6e4df; width: 44px; height: 44px; font-size: 18px">‹</button>
+<button onClick="{{ nextBanner }}" aria-label="Tienda siguiente" style="background: transparent; border: 1px solid #a9a7a2; color: #e6e4df; width: 44px; height: 44px; font-size: 18px">›</button>
+</div>
+<span style="color: #a9a7a2; font-size: 13px">{{ bannerCount }}</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 440px; display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start">
+<div style="position: relative; flex: 0 0 210px">
+<img src="img/ritual-ix-frost-es.png" alt="Ritual IX, Enslaved, Frost, como se publicó en Instagram" style="width: 210px; height: 262px; object-fit: cover; display: block; box-shadow: 0 0 0 1px #141413, 4px 4px 0 #8f8d89">
+<div style="position: absolute; top: -10px; left: -14px; width: 80px; height: 22px; background: rgba(170,168,163,0.75); transform: rotate(-28deg)"></div>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">ÚLTIMO RITUAL</span>
+<p style="margin: 0; font-size: 15px; letter-spacing: 0.4em">ENSLAVED</p>
+<p style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 52px; line-height: 1; color: #141413">Frost</p>
+<p style="margin: 0; background: #141413; color: #e6e4df; align-self: flex-start; padding: 0 10px; letter-spacing: 0.1em">1994</p>
+<p style="margin: 0; font-size: 15px">Segundo disco de Enslaved, grabado en Grieghallen con Pytten.</p>
+<button onClick="{{ openNueve }}" style="align-self: flex-start; background: none; border: none; border-bottom: 2px solid #141413; color: #141413; padding: 10px 0 2px; font-size: 14px; letter-spacing: 0.15em; min-height: 44px">LEER EL RITUAL →</button>
+</div>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">PRÓXIMOS CONCIERTOS</span>
+<button onClick="{{ goConciertos }}" style="background: none; border: none; color: #141413; font-size: 13px; letter-spacing: 0.12em; padding: 10px 0; min-height: 44px">VER LOS 41 →</button>
+</div>
+<sc-for list="{{ proximos }}" as="c" hint-placeholder-count="4">
+<div style="display: flex; gap: 16px; align-items: center; border-bottom: 1px solid #2b2b29; padding: 8px 0">
+<div style="flex: 0 0 58px; text-align: center">
+<div style="font-family: UnifrakturMaguntia, serif; font-size: 32px; line-height: 1; color: #141413">{{ c.day }}</div>
+<div style="font-size: 12px; letter-spacing: 0.2em">{{ c.month }}</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="color: #141413">{{ c.name }}</span>
+<span style="color: #55534f; font-size: 14px">{{ c.place }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">LOS RITUALES</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px">
+<sc-for list="{{ rituales }}" as="r" hint-placeholder-count="9">
+<button onClick="{{ r.pick }}" style="background: transparent; color: #3a3a38; border: 3px double #3a3a38; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px">
+<span style="font-size: 10px; letter-spacing: 0.35em">RITUAL</span>
+<span style="font-family: 'IM Fell English', serif; font-size: 34px; line-height: 1">{{ r.num }}</span>
+<span style="font-size: 12px">{{ r.band }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span style="background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">MURO DE LA COMUNIDAD</span>
+<button onClick="{{ goMuro }}" style="background: none; border: none; color: #141413; font-size: 13px; letter-spacing: 0.12em; padding: 10px 0; min-height: 44px">VER TODO EL MURO →</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px">
+<sc-for list="{{ muroCorto }}" as="p" hint-placeholder-count="3">
+<div style="background: #d8d6d1; box-shadow: 0 0 0 1px #2b2b29, 3px 3px 0 #8f8d89; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px; align-items: center">
+<span style="width: 40px; height: 40px; background: #141413; color: #e6e4df; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: UnifrakturMaguntia, serif; font-size: 20px">{{ p.initial }}</span>
+<div style="display: flex; flex-direction: column">
+<span style="color: #141413">{{ p.shop }}</span>
+<span style="color: #55534f; font-size: 12px; letter-spacing: 0.1em">{{ p.rubroUp }} · EJEMPLO</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px">{{ p.text }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="border-top: 2px solid #141413; border-bottom: 2px solid #141413; padding: 28px 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 44px; font-weight: 400; color: #141413; line-height: 1.05">¿Tienes una tienda de la escena?</h2>
+<p style="margin: 0">Ropa, discos, comida, tatuajes, piercing o peluquería. Te mostramos y te promocionamos a través de Frozen Rites.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="background: #141413; color: #e6e4df; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; letter-spacing: 0.25em; color: #c8c6c1">AHORA · GRATIS</span>
+<span>Ficha en el directorio y publicaciones en el muro.</span>
+<span style="color: #c8c6c1; font-size: 14px">Tu tienda por rubro y comuna, con tus novedades.</span>
+</div>
+<div style="border: 1px solid #2b2b29; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; letter-spacing: 0.25em; color: #55534f">MÁS ADELANTE</span>
+<span style="color: #141413">Banner de tienda destacada en la portada.</span>
+<span style="color: #55534f; font-size: 14px">[Condiciones por definir]</span>
+</div>
+<div style="border: 1px solid #2b2b29; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; letter-spacing: 0.25em; color: #55534f">MÁS ADELANTE</span>
+<span style="color: #141413">Colaboraciones con Frozen Rites.</span>
+<span style="color: #55534f; font-size: 14px">Sorteos, kits de conciertos, posts en conjunto. [Por definir]</span>
+</div>
+</div>
+<button onClick="{{ goSumate }}" style="align-self: flex-start; background: #141413; color: #e6e4df; border: none; padding: 12px 22px; font-size: 14px; letter-spacing: 0.2em; min-height: 44px">SUMAR MI TIENDA</button>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ showRituales }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.4em">RITUAL DIARIO</p>
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 72px; font-weight: 400; line-height: 1; color: #141413">Rituales</h1>
+<p style="margin: 0; max-width: 680px">Un disco por Ritual, con su ficha y su historia en español y en inglés, igual que en Instagram. Toca uno para abrirlo.</p>
+</div>
+<sc-if value="{{ hasRitual }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; background: #d8d6d1; box-shadow: 0 0 0 1px #141413, 5px 5px 0 #8f8d89; padding: 28px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="position: absolute; top: 18px; right: 24px; transform: rotate(-4deg); border: 3px double #3a3a38; padding: 4px 14px; text-align: center; color: #3a3a38">
+<div style="font-size: 11px; letter-spacing: 0.45em">RITUAL</div>
+<div style="font-family: 'IM Fell English', serif; font-size: 44px; line-height: 1">{{ ritual.num }}</div>
+</div>
+<div style="flex: 0 1 340px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ ritualImg }}" hint-placeholder-val="{{ false }}">
+<img src="{{ ritualImgSrc }}" alt="Imagen del Ritual como se publicó en Instagram" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 0 0 1px #141413">
+<span style="font-size: 13px">Así salió en Instagram.</span>
+</sc-if>
+<sc-if value="{{ ritualNoImg }}" hint-placeholder-val="{{ true }}">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #1c1c1b; color: #c8c6c1; display: flex; align-items: center; justify-content: center; font-size: 14px; letter-spacing: 0.25em">PORTADA</div>
+</sc-if>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; padding-top: 70px">
+<p style="margin: 0; font-size: 16px; letter-spacing: 0.4em">{{ ritual.bandUp }}</p>
+<p style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 56px; line-height: 1; color: #141413">{{ ritual.album }}</p>
+<p style="margin: 0; background: #141413; color: #e6e4df; align-self: flex-start; padding: 0 10px; letter-spacing: 0.1em">{{ ritual.year }}</p>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px">
+<sc-for list="{{ ficha }}" as="f" hint-placeholder-count="5">
+<div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px">
+<span style="flex: 0 0 118px; align-self: flex-start; background: #141413; color: #e6e4df; padding: 0 8px; font-size: 11px; letter-spacing: 0.2em">{{ f.label }}</span>
+<span style="flex: 1 1 200px">{{ f.value }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 6px" role="group" aria-label="Idioma del texto">
+<button onClick="{{ setEs }}" style="{{ esStyle }}">ESPAÑOL</button>
+<button onClick="{{ setEn }}" style="{{ enStyle }}">ENGLISH</button>
+</div>
+<p style="margin: 0; font-size: 15px; white-space: pre-line">{{ langText }}</p>
+<button onClick="{{ closeRitual }}" style="align-self: flex-start; background: transparent; border: 1px solid #141413; color: #141413; padding: 10px 16px; font-size: 13px; letter-spacing: 0.2em; min-height: 44px">CERRAR</button>
+</div>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px">
+<sc-for list="{{ rituales }}" as="r" hint-placeholder-count="9">
+<button onClick="{{ r.pick }}" style="{{ r.style }}">
+<span style="align-self: flex-end; transform: rotate(-4deg); border: 3px double #3a3a38; padding: 0 10px; text-align: center; color: #3a3a38">
+<span style="display: block; font-size: 9px; letter-spacing: 0.4em">RITUAL</span>
+<span style="display: block; font-family: 'IM Fell English', serif; font-size: 30px; line-height: 1">{{ r.num }}</span>
+</span>
+<span style="font-size: 13px; letter-spacing: 0.35em">{{ r.bandUp }}</span>
+<span style="font-family: UnifrakturMaguntia, serif; font-size: 26px; line-height: 1.05; color: #141413">{{ r.album }}</span>
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; padding: 0 8px; font-size: 13px">{{ r.year }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showConciertos }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 72px; font-weight: 400; line-height: 1; color: #141413">Conciertos</h1>
+<p style="margin: 0; max-width: 680px">Lo que se viene en Chile. Acá van los próximos diez; el calendario completo tiene 41 fechas hasta noviembre de 2027.</p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #141413">
+<sc-for list="{{ conciertos }}" as="c" hint-placeholder-count="10">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 14px 4px; border-bottom: 1px solid #2b2b29">
+<div style="flex: 0 0 72px; text-align: center">
+<div style="font-family: UnifrakturMaguntia, serif; font-size: 38px; line-height: 1; color: #141413">{{ c.day }}</div>
+<div style="font-size: 12px; letter-spacing: 0.25em">{{ c.month }}</div>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 18px; color: #141413">{{ c.name }}</span>
+<span style="color: #55534f; font-size: 14px">{{ c.place }}</span>
+</div>
+<span style="background: #141413; color: #e6e4df; padding: 0 8px; font-size: 14px">{{ c.time }}</span>
+<span style="border: 1px solid #2b2b29; padding: 6px 12px; font-size: 13px; letter-spacing: 0.1em">[ENTRADAS]</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showComunidad }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 72px; font-weight: 400; line-height: 1; color: #141413">Comunidad</h1>
+<p style="margin: 0; max-width: 720px">Tiendas de gente de la escena, por rubro y por comuna. Aparecer acá es gratis: la idea es apoyarnos entre todos. Las seis de abajo son de EJEMPLO.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center" role="group" aria-label="Filtrar por rubro">
+<span style="background: #141413; color: #e6e4df; font-size: 11px; letter-spacing: 0.25em; padding: 1px 8px; margin-right: 6px">RUBRO</span>
+<sc-for list="{{ rubros }}" as="rb" hint-placeholder-count="7">
+<button onClick="{{ rb.pick }}" style="{{ rb.style }}">{{ rb.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center" role="group" aria-label="Filtrar por comuna">
+<span style="background: #141413; color: #e6e4df; font-size: 11px; letter-spacing: 0.25em; padding: 1px 8px; margin-right: 6px">COMUNA</span>
+<sc-for list="{{ comunas }}" as="cm" hint-placeholder-count="6">
+<button onClick="{{ cm.pick }}" style="{{ cm.style }}">{{ cm.label }}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{ negocios }}" as="n" hint-placeholder-count="6">
+<button onClick="{{ n.open }}" style="text-align: left; background: #d8d6d1; color: #2b2b29; border: none; box-shadow: 0 0 0 1px #2b2b29, 3px 3px 0 #8f8d89; padding: 0; display: flex; flex-direction: column; min-height: 44px">
+<div style="width: 100%; height: 108px; background: #1c1c1b; color: #e6e4df; display: flex; align-items: center; justify-content: center; font-family: UnifrakturMaguntia, serif; font-size: 32px; box-sizing: border-box; padding: 0 12px; text-align: center">{{ n.name }}</div>
+<div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; letter-spacing: 0.2em; color: #55534f">{{ n.rubroUp }} · EJEMPLO</span>
+<span style="font-size: 15px">{{ n.tagline }}</span>
+<span style="color: #55534f; font-size: 14px">{{ n.comuna }}</span>
+</div>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ noNegocios }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #55534f">No hay tiendas de ese rubro en esa comuna todavía.</p>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ showTienda }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 22px">
+<button onClick="{{ goComunidad }}" style="align-self: flex-start; background: none; border: none; color: #141413; font-size: 13px; letter-spacing: 0.15em; padding: 10px 0; min-height: 44px">← VOLVER AL DIRECTORIO</button>
+<div style="position: relative; background: #1c1c1b; color: #e6e4df; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; box-shadow: 4px 4px 0 #8f8d89">
+<div style="position: absolute; top: -12px; left: 50px; width: 110px; height: 26px; background: rgba(170,168,163,0.75); transform: rotate(-5deg)"></div>
+<div style="flex: 0 0 126px; height: 126px; border: 2px solid #e6e4df; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: UnifrakturMaguntia, serif; font-size: 64px">{{ tienda.initial }}</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #e6e4df; color: #141413; font-size: 12px; padding: 1px 8px; letter-spacing: 0.15em">EJEMPLO</span>
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 58px; font-weight: 400; line-height: 1">{{ tienda.name }}</h1>
+<p style="margin: 0; letter-spacing: 0.2em; color: #c8c6c1">{{ tienda.rubroUp }} · {{ tienda.comunaUp }}</p>
+<p style="margin: 0; color: #c8c6c1">{{ tienda.tagline }}</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 2 1 460px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">SUS PUBLICACIONES</span>
+<sc-for list="{{ tiendaPosts }}" as="p" hint-placeholder-count="2">
+<div style="background: #d8d6d1; box-shadow: 0 0 0 1px #2b2b29, 3px 3px 0 #8f8d89; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 160px; background: #1c1c1b; color: #a9a7a2; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.2em">[FOTO QUE MANDA LA TIENDA]</div>
+<p style="margin: 0; font-size: 15px">{{ p.text }}</p>
+<span style="color: #55534f; font-size: 13px">[Fecha] · compartido también en @frozenrites</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 260px; align-self: flex-start; border: 1px solid #2b2b29; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">DATOS</span>
+<p style="margin: 0">Comuna: {{ tienda.comuna }}</p>
+<p style="margin: 0">Dirección: [Dirección]</p>
+<p style="margin: 0">Horario: [Horario]</p>
+<p style="margin: 0">Instagram: [@instagram de la tienda]</p>
+<p style="margin: 0">WhatsApp: [Número]</p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showMuro }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 72px; font-weight: 400; line-height: 1; color: #141413">Muro</h1>
+<p style="margin: 0; max-width: 720px">Las novedades de las tiendas de la comunidad. Cada tienda nos manda su publicación, la revisamos y sale acá y en las historias de @frozenrites. Todo lo de abajo es de EJEMPLO.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px">
+<sc-for list="{{ muro }}" as="p" hint-placeholder-count="8">
+<div style="background: #d8d6d1; box-shadow: 0 0 0 1px #2b2b29, 3px 3px 0 #8f8d89; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 10px; align-items: center">
+<span style="width: 40px; height: 40px; background: #141413; color: #e6e4df; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: UnifrakturMaguntia, serif; font-size: 20px">{{ p.initial }}</span>
+<div style="display: flex; flex-direction: column">
+<span style="color: #141413">{{ p.shop }}</span>
+<span style="color: #55534f; font-size: 12px; letter-spacing: 0.1em">{{ p.rubroUp }} · {{ p.comuna }} · EJEMPLO</span>
+</div>
+</div>
+<div style="height: 150px; background: #1c1c1b; color: #a9a7a2; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.2em">[FOTO DE LA PUBLICACIÓN]</div>
+<p style="margin: 0; font-size: 15px">{{ p.text }}</p>
+<button onClick="{{ p.open }}" style="align-self: flex-start; background: none; border: 1px solid #141413; color: #141413; padding: 8px 14px; font-size: 13px; letter-spacing: 0.15em; min-height: 44px">VER TIENDA</button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showFerias }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 72px; font-weight: 400; line-height: 1; color: #141413">Ferias y juntas</h1>
+<p style="margin: 0; max-width: 680px">Donde se junta la escena a vender, cambiar y conversar.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px">
+<div style="position: relative; background: #d8d6d1; box-shadow: 0 0 0 1px #2b2b29, 4px 4px 0 #8f8d89; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="position: absolute; top: -11px; right: 30px; width: 90px; height: 24px; background: rgba(170,168,163,0.75); transform: rotate(6deg)"></div>
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.2em; padding: 1px 8px">SÁBADO 19 DE DICIEMBRE</span>
+<h2 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 34px; font-weight: 400; color: #141413">Feria de Venta e Intercambio</h2>
+<p style="margin: 0">Rocka Rolla's Restobar, Cumming 78. Organiza R'lyeh Distro. La última del año.</p>
+</div>
+<div style="position: relative; background: #d8d6d1; box-shadow: 0 0 0 1px #2b2b29, 4px 4px 0 #8f8d89; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="position: absolute; top: -11px; left: 30px; width: 90px; height: 24px; background: rgba(170,168,163,0.75); transform: rotate(-6deg)"></div>
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.2em; padding: 1px 8px">SÁBADO 30 DE ENERO</span>
+<h2 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 34px; font-weight: 400; color: #141413">Devotos de Satanás</h2>
+<p style="margin: 0">El Parrón, Santa Rosa 2135.</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">OTRAS JUNTAS DE LA ESCENA</span>
+<p style="margin: 0">Under The Spell of Chargobar · Placer Infernal Discos · Batalla del Tattoo</p>
+<p style="margin: 0; color: #55534f; font-size: 14px">[Fecha y lugar de cada una cuando se confirmen.]</p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showSumate }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: UnifrakturMaguntia, serif; font-size: 72px; font-weight: 400; line-height: 1; color: #141413">Súmate</h1>
+<p style="margin: 0; max-width: 720px">¿Tienes una tienda de la escena o quieres proponer algo? Así funciona.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="border: 1px solid #2b2b29; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'IM Fell English', serif; font-size: 40px; line-height: 1; color: #3a3a38">I</span>
+<span style="color: #141413">Nos escribes</span>
+<span style="color: #55534f; font-size: 14px">Con el formulario de abajo o por Instagram.</span>
+</div>
+<div style="border: 1px solid #2b2b29; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'IM Fell English', serif; font-size: 40px; line-height: 1; color: #3a3a38">II</span>
+<span style="color: #141413">Armamos tu ficha</span>
+<span style="color: #55534f; font-size: 14px">Tu tienda queda en el directorio, por rubro y comuna.</span>
+</div>
+<div style="border: 1px solid #2b2b29; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'IM Fell English', serif; font-size: 40px; line-height: 1; color: #3a3a38">III</span>
+<span style="color: #141413">Publicas en el muro</span>
+<span style="color: #55534f; font-size: 14px">Nos mandas tus novedades, las revisamos y salen en la página y en nuestras historias.</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; background: #141413; color: #e6e4df; font-size: 12px; letter-spacing: 0.25em; padding: 2px 10px">CONTACTO</span>
+<p style="margin: 0">Instagram: @frozenrites</p>
+<p style="margin: 0">Facebook: Immortal Chile</p>
+<p style="margin: 0; color: #55534f; font-size: 14px">[Correo de contacto, por decidir]</p>
+</div>
+<form style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 10px; background: #d8d6d1; box-shadow: 0 0 0 1px #2b2b29, 4px 4px 0 #8f8d89; padding: 22px">
+<label for="f-nombre" style="font-size: 13px; letter-spacing: 0.15em">TU NOMBRE</label>
+<input id="f-nombre" type="text" style="background: #e6e4df; color: #141413; border: 1px solid #2b2b29; padding: 10px 12px; font-size: 15px; min-height: 44px; box-sizing: border-box">
+<label for="f-negocio" style="font-size: 13px; letter-spacing: 0.15em">NOMBRE DE LA TIENDA</label>
+<input id="f-negocio" type="text" style="background: #e6e4df; color: #141413; border: 1px solid #2b2b29; padding: 10px 12px; font-size: 15px; min-height: 44px; box-sizing: border-box">
+<label for="f-rubro" style="font-size: 13px; letter-spacing: 0.15em">RUBRO</label>
+<select id="f-rubro" style="background: #e6e4df; color: #141413; border: 1px solid #2b2b29; padding: 10px 12px; font-size: 15px; min-height: 44px">
+<option>Ropa</option><option>Discos</option><option>Comida</option><option>Tatuajes</option><option>Piercing</option><option>Peluquería</option><option>Otro</option>
+</select>
+<label for="f-comuna" style="font-size: 13px; letter-spacing: 0.15em">COMUNA</label>
+<input id="f-comuna" type="text" style="background: #e6e4df; color: #141413; border: 1px solid #2b2b29; padding: 10px 12px; font-size: 15px; min-height: 44px; box-sizing: border-box">
+<label for="f-ig" style="font-size: 13px; letter-spacing: 0.15em">INSTAGRAM DE LA TIENDA</label>
+<input id="f-ig" type="text" style="background: #e6e4df; color: #141413; border: 1px solid #2b2b29; padding: 10px 12px; font-size: 15px; min-height: 44px; box-sizing: border-box">
+<label for="f-msg" style="font-size: 13px; letter-spacing: 0.15em">CUÉNTANOS DE TU TIENDA</label>
+<textarea id="f-msg" rows="4" style="background: #e6e4df; color: #141413; border: 1px solid #2b2b29; padding: 10px 12px; font-size: 15px; box-sizing: border-box; resize: vertical"></textarea>
+<button type="button" onClick="{{ send }}" style="align-self: flex-start; background: #141413; color: #e6e4df; border: none; padding: 12px 22px; font-size: 14px; letter-spacing: 0.2em; min-height: 44px">ENVIAR</button>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px">Es una maqueta: este formulario todavía no envía nada.</p>
+</sc-if>
+</form>
+</div>
+</section>
+</sc-if>
+
+</main>
+
+<footer style="border-top: 2px solid #141413; margin-top: 28px; padding-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 14px; letter-spacing: 0.25em; color: #2b2b29">
+<span>HAIL THE NIGHT . . .</span>
+<span>FROZENRITES.CL</span>
+<span>#FrozenRites</span>
+</footer>
+</div>
+</div>
+</template>
+<div id="root"></div>
+<script>
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    const prevTab = this.state.tab;
+    this.state = Object.assign({}, this.state, typeof patch === 'function' ? patch(this.state) : patch);
+    renderApp(this.state.tab !== prevTab);
+  }
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'inicio', ritual: null, lang: 'es', rubro: 'Todos', comuna: 'Todas', shop: 0, banner: 0, sent: false };
+  }
+  go(tab) { return () => this.setState({ tab: tab, sent: false }); }
+  renderVals() {
+    const s = this.state;
+    const tabs = [['inicio','INICIO'],['rituales','RITUALES'],['conciertos','CONCIERTOS'],['comunidad','COMUNIDAD'],['muro','MURO'],['ferias','FERIAS'],['sumate','SÚMATE']];
+    const navTab = s.tab === 'tienda' ? 'comunidad' : s.tab;
+    const pill = (on) => on
+      ? 'background:#cfcdc8;color:#141413;border:none;padding:8px 11px;font-size:13px;letter-spacing:0.15em;min-height:44px'
+      : 'background:transparent;color:#e6e4df;border:none;padding:8px 11px;font-size:13px;letter-spacing:0.15em;min-height:44px';
+    const chip = (on) => on
+      ? 'background:#141413;color:#e6e4df;border:1px solid #141413;padding:7px 14px;font-size:14px;min-height:44px'
+      : 'background:transparent;color:#2b2b29;border:1px solid #2b2b29;padding:7px 14px;font-size:14px;min-height:44px';
+    const tog = (on) => on
+      ? 'background:#141413;color:#e6e4df;border:1px solid #141413;padding:8px 14px;font-size:13px;letter-spacing:0.15em;min-height:44px'
+      : 'background:transparent;color:#141413;border:1px solid #141413;padding:8px 14px;font-size:13px;letter-spacing:0.15em;min-height:44px';
+    const nav = tabs.map(([id, label]) => ({ label: label, pick: this.go(id), style: pill(navTab === id) }));
+
+    const R = [
+      ['I','Immortal','At the Heart of Winter','1999'],
+      ['II','Darkthrone','A Blaze in the Northern Sky','1992'],
+      ['III','Dissection','The Somberlain','1993'],
+      ['IV','Mayhem','De Mysteriis Dom Sathanas','1994'],
+      ['V','Bathory','Under the Sign of the Black Mark','1987'],
+      ['VI','Satyricon','Dark Medieval Times','1993'],
+      ['VII','Emperor','In the Nightside Eclipse','1994'],
+      ['VIII','Dark Funeral','The Secrets of the Black Arts','1996'],
+      ['IX','Enslaved','Frost','1994']
+    ];
+    const openRitual = (i) => () => this.setState({ tab: 'rituales', ritual: i, lang: 'es' });
+    const rituales = R.map(([num, band, album, year], i) => ({
+      num: num, band: band, bandUp: band.toUpperCase(), album: album, year: year, pick: openRitual(i),
+      style: 'text-align:left;display:flex;flex-direction:column;gap:8px;padding:16px 18px;color:#2b2b29;min-height:44px;border:none;background:#d8d6d1;' + (s.ritual === i ? 'box-shadow:0 0 0 3px #141413,4px 4px 0 #8f8d89' : 'box-shadow:0 0 0 1px #2b2b29,4px 4px 0 #8f8d89')
+    }));
+    const r = s.ritual === null ? R[8] : R[s.ritual];
+    const ritual = { num: r[0], bandUp: r[1].toUpperCase(), album: r[2], year: r[3] };
+    const isNine = s.ritual === 8;
+    const fichaNine = [
+      ['ORIGEN','Haugesund, Noruega · 1991'],
+      ['LANZAMIENTO','4 de agosto de 1994 · Osmose Productions'],
+      ['GRABACIÓN','Junio y julio de 1994 · Grieghallen, Bergen · con Pytten'],
+      ['FORMACIÓN','Grutle Kjellson: voz, bajo · Ivar Bjørnson: guitarra, electrónica · Trym Torson: batería'],
+      ['PORTADA','Foto de Svein Grønvold']
+    ];
+    const fichaOther = [['ORIGEN','[Dato de Metallum]'],['LANZAMIENTO','[Dato de Metallum]'],['GRABACIÓN','[Dato de Metallum]'],['FORMACIÓN','[Dato de Metallum]'],['PORTADA','[Dato de Metallum]']];
+    const ficha = (isNine ? fichaNine : fichaOther).map(([label, value]) => ({ label: label, value: value }));
+    const nineEs = 'Segundo disco de Enslaved, y el segundo que sacaron el mismo 1994, después de Vikingligr Veldi. Salió por Osmose, con Grutle Kjellson en voz y bajo, Ivar Bjørnson en guitarra y electrónica, y Trym Torson en la batería.\n\nSe grabó en junio y julio del 94 en Grieghallen con Pytten, el mismo estudio de De Mysteriis y de In the Nightside Eclipse, y el mismo Pytten toca bajo sin trastes en Yggdrasil.\n\nAcá manda la mitología nórdica . . . Loke, Fenris, Jotunblod, Wotan.';
+    const nineEn = "Enslaved's second album, and their second one in 1994, right after Vikingligr Veldi. Released through Osmose, with Grutle Kjellson on vocals and bass, Ivar Bjørnson on guitar and electronics, and Trym Torson on drums.\n\nRecorded in June and July '94 at Grieghallen with Pytten, the same studio behind De Mysteriis and In the Nightside Eclipse, and Pytten himself plays fretless bass on Yggdrasil.\n\nNorse myth rules here . . . Loke, Fenris, Jotunblod, Wotan.";
+    const langText = isNine ? (s.lang === 'es' ? nineEs : nineEn) : (s.lang === 'es' ? '[Acá va el texto del Ritual en español, el mismo del post de Instagram.]' : '[The English text of the Ritual goes here, same as the Instagram post.]');
+
+    const C = [
+      ['17','DIC','Ellende + Thyrfing','Santiago · lugar por confirmar','20:00'],
+      ['18','DIC','Cumbre del Metal Chileno','Teatro Cariola, San Diego 246, Santiago Centro','19:00'],
+      ['08','ENE','Necrosis','Teatro Cariola, Santiago','[Hora]'],
+      ['15','ENE','Avatar','Teatro Cariola, Santiago','[Hora]'],
+      ['16','ENE','Geoff Tate · Operation: Mindcrime','Teatro Cariola, Santiago','[Hora]'],
+      ['20','ENE','Hellripper','Sala RBX, Ñuñoa','[Hora]'],
+      ['22','ENE','Blaze Bayley','Sala Metrónomo, Santiago','21:00'],
+      ['29','ENE','Clouds + Mar de Grises','Concepción','[Hora]'],
+      ['30','ENE','Clouds + Mar de Grises','Teatro Cariola, Santiago','[Hora]'],
+      ['30','ENE','Warlock Corpse','Club Freedom, Recoleta','[Hora]']
+    ];
+    const conciertos = C.map(([day, month, name, place, time]) => ({ day: day, month: month, name: name, place: place, time: time }));
+
+    const SHOPS = [
+      { name: 'Cripta Textil', rubro: 'Ropa', comuna: 'Santiago Centro', tagline: 'Poleras, parches y chaquetas intervenidas.', posts: ['Llegaron parches nuevos de bandas noruegas. [Precio]', 'Chaquetas de jeans intervenidas a pedido. Escríbenos por Instagram.'] },
+      { name: 'Bóveda Negra', rubro: 'Discos', comuna: 'Providencia', tagline: 'Vinilos, CD y cassettes de black y death metal.', posts: ['Entraron reediciones en vinilo de clásicos noruegos. [Títulos]', 'Compramos y cambiamos colecciones. Trae tus discos.'] },
+      { name: 'Fuego Lento', rubro: 'Comida', comuna: 'Ñuñoa', tagline: 'Sánguches y cerveza antes del concierto.', posts: ['Abiertos hasta tarde los días de concierto. [Horario]', 'Muestra tu entrada y te llevas [beneficio por definir].'] },
+      { name: 'Tinta Funeraria', rubro: 'Tatuajes', comuna: 'San Miguel', tagline: 'Blackwork, lettering gótico y portadas clásicas.', posts: ['Agenda abierta para enero. Escríbenos con tu idea.', 'Flash day de logos de bandas. [Fecha]'] },
+      { name: 'Hierro Frío', rubro: 'Piercing', comuna: 'Santiago Centro', tagline: 'Perforaciones y joyas de titanio.', posts: ['Nueva línea de joyas en titanio negro. [Precio]'] },
+      { name: 'Cuervo Barbería', rubro: 'Peluquería', comuna: 'Maipú', tagline: 'Cortes, barba y rapados con metal de fondo.', posts: ['Horas disponibles esta semana. Reserva por Instagram.'] }
+    ];
+    const openShop = (i) => () => this.setState({ tab: 'tienda', shop: i });
+    const shopVal = (x, i) => ({ name: x.name, initial: x.name.charAt(0), rubro: x.rubro, rubroUp: x.rubro.toUpperCase(), comuna: x.comuna, comunaUp: x.comuna.toUpperCase(), tagline: x.tagline, open: openShop(i) });
+    const n = SHOPS.length;
+    const banner = shopVal(SHOPS[s.banner], s.banner);
+
+    const rubroList = ['Todos','Ropa','Discos','Comida','Tatuajes','Piercing','Peluquería'];
+    const rubros = rubroList.map((label) => ({ label: label, pick: () => this.setState({ rubro: label }), style: chip(s.rubro === label) }));
+    const comunaList = ['Todas','Santiago Centro','Providencia','Ñuñoa','San Miguel','Maipú'];
+    const comunas = comunaList.map((label) => ({ label: label, pick: () => this.setState({ comuna: label }), style: chip(s.comuna === label) }));
+    const negocios = SHOPS.map(shopVal).filter((x) => (s.rubro === 'Todos' || x.rubro === s.rubro) && (s.comuna === 'Todas' || x.comuna === s.comuna));
+
+    const muro = [];
+    SHOPS.forEach((x, i) => x.posts.forEach((t) => muro.push({ shop: x.name, initial: x.name.charAt(0), rubroUp: x.rubro.toUpperCase(), comuna: x.comuna, text: t, open: openShop(i) })));
+    const muroOrden = [0, 3, 6, 1, 4, 7, 2, 5, 8, 9].map((k) => muro[k]).filter((x) => x);
+    const t = SHOPS[s.shop];
+
+    return {
+      nav: nav,
+      showInicio: s.tab === 'inicio', showRituales: s.tab === 'rituales', showConciertos: s.tab === 'conciertos',
+      showComunidad: s.tab === 'comunidad', showTienda: s.tab === 'tienda', showMuro: s.tab === 'muro',
+      showFerias: s.tab === 'ferias', showSumate: s.tab === 'sumate',
+      goInicio: this.go('inicio'), goRituales: this.go('rituales'), goConciertos: this.go('conciertos'),
+      goComunidad: this.go('comunidad'), goMuro: this.go('muro'), goFerias: this.go('ferias'), goSumate: this.go('sumate'),
+      openNueve: openRitual(8),
+      rituales: rituales, hasRitual: s.ritual !== null, ritual: ritual, ficha: ficha,
+      ritualImg: isNine, ritualNoImg: !isNine,
+      ritualImgSrc: s.lang === 'es' ? 'img/ritual-ix-frost-es.png' : 'img/ritual-ix-frost-en.png',
+      closeRitual: () => this.setState({ ritual: null }),
+      setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }),
+      esStyle: tog(s.lang === 'es'), enStyle: tog(s.lang === 'en'), langText: langText,
+      conciertos: conciertos, proximos: conciertos.slice(0, 4),
+      banner: banner, bannerCount: (s.banner + 1) + ' de ' + n,
+      prevBanner: () => this.setState({ banner: (s.banner + n - 1) % n }),
+      nextBanner: () => this.setState({ banner: (s.banner + 1) % n }),
+      openBanner: openShop(s.banner),
+      rubros: rubros, comunas: comunas, negocios: negocios, noNegocios: negocios.length === 0,
+      tienda: { name: t.name, initial: t.name.charAt(0), rubroUp: t.rubro.toUpperCase(), comuna: t.comuna, comunaUp: t.comuna.toUpperCase(), tagline: t.tagline },
+      tiendaPosts: t.posts.map((p) => ({ text: p })),
+      muro: muroOrden, muroCorto: muroOrden.slice(0, 3),
+      send: () => this.setState({ sent: true }), sent: s.sent
+    };
+  }
+}
+
+const TPL = document.getElementById('tpl');
+const ROOT = document.getElementById('root');
+const app = new Component({});
+const HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
+function look(expr, scope) {
+  if (expr === 'true') return true;
+  if (expr === 'false') return false;
+  let v = scope;
+  for (const k of expr.split('.')) { if (v == null) return undefined; v = v[k]; }
+  return v;
+}
+function whole(val, scope) {
+  const m = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/.exec(val);
+  return m ? look(m[1], scope) : undefined;
+}
+function fill(str, scope) {
+  return str.replace(HOLE, (_, e) => { const v = look(e, scope); return v == null ? '' : String(v); });
+}
+function build(node, scope, parent) {
+  if (node.nodeType === 3) { parent.appendChild(document.createTextNode(fill(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') {
+    if (whole(node.getAttribute('value'), scope)) for (const c of node.childNodes) build(c, scope, parent);
+    return;
+  }
+  if (tag === 'sc-for') {
+    const list = whole(node.getAttribute('list'), scope) || [];
+    const as = node.getAttribute('as');
+    list.forEach((item, i) => {
+      const s = Object.assign(Object.create(scope), { [as]: item, index: i });
+      for (const c of node.childNodes) build(c, s, parent);
+    });
+    return;
+  }
+  const el = node.cloneNode(false);
+  for (const a of Array.from(el.attributes)) {
+    if (/^on[a-z]+$/.test(a.name) && a.value.includes('{{')) {
+      el.removeAttribute(a.name);
+      const fn = whole(a.value, scope);
+      if (typeof fn === 'function') el.addEventListener(a.name.slice(2), (ev) => { fn(ev); });
+    } else if (a.value.includes('{{')) {
+      el.setAttribute(a.name, fill(a.value, scope));
+    }
+  }
+  const kids = node.localName === 'template' ? node.content.childNodes : node.childNodes;
+  for (const c of kids) build(c, scope, el);
+  parent.appendChild(el);
+}
+function renderApp(tabChanged) {
+  const saved = {};
+  ROOT.querySelectorAll('input[id],select[id],textarea[id]').forEach((f) => { saved[f.id] = f.value; });
+  const scope = app.renderVals();
+  const frag = document.createDocumentFragment();
+  for (const c of TPL.content.childNodes) build(c, scope, frag);
+  ROOT.replaceChildren(frag);
+  ROOT.querySelectorAll('input[id],select[id],textarea[id]').forEach((f) => { if (f.id in saved) f.value = saved[f.id]; });
+  if (tabChanged) window.scrollTo(0, 0);
+}
+renderApp(false);
+
+</script>
+</body>
+</html>

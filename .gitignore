@@ -1,0 +1,8 @@
+# Nunca subir credenciales ni configuración privada
+.env
+.env.*
+*.key
+*.pem
+config.local.*
+.DS_Store
+__pycache__/
