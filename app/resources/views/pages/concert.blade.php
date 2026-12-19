@@ -72,6 +72,28 @@
                         </div>
                     </div>
                 @endunless
+                @if ($where && ! $isPast)
+                    @php
+                        $place = urlencode($where.', Chile');
+                        $near = fn (string $what) => 'https://www.google.com/maps/search/?api=1&query='.urlencode($what.' cerca de '.$where.', Chile');
+                    @endphp
+                    <div class="mt-1 flex flex-col gap-2">
+                        <span class="text-xs tracking-[0.25em] text-muted">CÓMO LLEGAR</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination={{ $place }}&travelmode=transit" target="_blank" rel="noopener" class="btn btn-thin">EN TRANSPORTE PÚBLICO</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination={{ $place }}&travelmode=driving" target="_blank" rel="noopener" class="btn btn-thin">EN AUTO</a>
+                            <a href="https://waze.com/ul?q={{ $place }}&navigate=yes" target="_blank" rel="noopener" class="btn btn-thin">WAZE</a>
+                        </div>
+                    </div>
+                    <div class="mt-1 flex flex-col gap-2">
+                        <span class="text-xs tracking-[0.25em] text-muted">ANTES Y DESPUÉS</span>
+                        <div class="flex flex-wrap gap-2.5">
+                            <a href="{{ $near('bares') }}" target="_blank" rel="noopener" class="btn btn-thin">DÓNDE TOMAR</a>
+                            <a href="{{ $near('restaurantes') }}" target="_blank" rel="noopener" class="btn btn-thin">DÓNDE COMER</a>
+                            <a href="{{ $near('estacionamientos') }}" target="_blank" rel="noopener" class="btn btn-thin">DÓNDE ESTACIONAR</a>
+                        </div>
+                    </div>
+                @endif
             </div>
         </article>
     </section>

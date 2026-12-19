@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'number', 'position', 'band', 'album', 'year', 'summary',
     'origin', 'released', 'recording', 'lineup', 'cover_credit',
     'origin_en', 'released_en', 'recording_en', 'lineup_en', 'cover_credit_en',
-    'text_es', 'text_en', 'image_es', 'image_en', 'youtube_url', 'is_published',
+    'text_es', 'text_en', 'image_es', 'image_en', 'cover_image', 'youtube_url', 'is_published',
 ])]
 class Ritual extends Model
 {
@@ -76,6 +76,17 @@ class Ritual extends Model
         $path = $lang === 'en' ? ($this->image_en ?: $this->image_es) : ($this->image_es ?: $this->image_en);
 
         return Uploads::url($path);
+    }
+
+    /** Album cover uploaded in the panel; falls back to the Instagram image. */
+    public function coverUrl(): ?string
+    {
+        return Uploads::url($this->cover_image) ?: $this->imageUrl('es');
+    }
+
+    public function hasCover(): bool
+    {
+        return filled($this->cover_image);
     }
 
     public function youtubeEmbedUrl(): ?string

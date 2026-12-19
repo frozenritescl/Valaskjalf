@@ -53,6 +53,12 @@ class RitualForm
                             ->rows(2)
                             ->columnSpanFull(),
                     ]),
+                Section::make('Portada del disco')
+                    ->columnSpan(1)
+                    ->schema([
+                        self::image('cover_image', 'Carátula')
+                            ->helperText('La carátula original del disco, cuadrada. Se muestra en el inicio y en la lista de Rituales. Vacío = se usa la imagen de Instagram.'),
+                    ]),
                 Section::make('Imagen de Instagram')
                     ->columnSpan(1)
                     ->schema([
