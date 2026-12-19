@@ -30,11 +30,12 @@ Lo que se guarda en el panel aparece de inmediato en el sitio.
 
 ### Cambios de diseño o de código
 
-El diseño, las plantillas y el código del panel viven en el hosting de ProNetworking. Esos cambios los hace quien tiene acceso a esos archivos (hoy, el amigo que administra el hosting): se editan los archivos y se suben al servidor por el panel del hosting o por FTP.
+El código del sitio en línea (Laravel + Filament) está en la carpeta `app/`. Sus instrucciones para correrlo en local, los tests y el despliegue están en [app/README.md](app/README.md): según ese archivo, se hace push a `main` y luego en el cPanel de ProNetworking se usa *Update from Remote* y *Deploy HEAD Commit*, que corre `app/scripts/deploy.sh`. El archivo `.env` con las claves vive solo en el servidor y nunca se sube acá.
 
 ## Qué hay en este repositorio
 
 ```
+app/                   Código del sitio en línea: Laravel + Filament (sitio público, /admin y /tienda).
 sitio-estatico/        Primera versión del sitio, en una sola página (index.html + img/).
                        Se puede abrir directo en el navegador o subir tal cual a cualquier hosting.
 herramientas/          armar_sitio.py: script que generó sitio-estatico/ desde la maqueta original
@@ -49,7 +50,6 @@ contenido/
 
 ### Lo que todavía no está acá
 
-- **El código del sitio en línea** (plantillas, estilos, panel /admin y base de datos) está en el servidor de ProNetworking y no hay una copia fuera de él. Para tenerlo acá, quien administra el hosting puede descargar los archivos del sitio (sin el archivo `.env` ni otros con contraseñas) y subirlos a este repositorio, por ejemplo en una carpeta `app/`.
 - Láminas en inglés de los Rituales II a VII (no existen todavía).
 - El Ritual XIV se agrega cuando esté publicado en el sitio.
 
