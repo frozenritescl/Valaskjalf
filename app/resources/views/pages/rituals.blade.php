@@ -14,6 +14,11 @@
                 </div>
 
                 <div class="flex min-w-0 flex-[0_1_340px] flex-col gap-2">
+                    @if ($ritual->hasCover())
+                        <img src="{{ $ritual->coverUrl() }}" alt="Portada de {{ $ritual->album }}, de {{ $ritual->band }}"
+                             class="ritual-card-img block aspect-square w-full object-cover shadow-[0_0_0_1px_var(--color-ink)]">
+                        <span class="text-[13px]">La portada del disco.</span>
+                    @endif
                     @if ($ritual->imageUrl('es'))
                         <img @if ($ritual->image_en && $ritual->image_es) x-show="lang === 'es'" @endif src="{{ $ritual->imageUrl('es') }}" alt="Ritual {{ $ritual->number }} como se publicó en Instagram"
                              class="block aspect-[4/5] w-full object-cover shadow-[0_0_0_1px_var(--color-ink)]">
@@ -22,7 +27,7 @@
                                  class="block aspect-[4/5] w-full object-cover shadow-[0_0_0_1px_var(--color-ink)]">
                         @endif
                         <span class="text-[13px]">Así salió en Instagram.</span>
-                    @else
+                    @elseif (! $ritual->hasCover())
                         <div class="placeholder-box aspect-square w-full text-sm tracking-[0.25em] text-bone-2">PORTADA</div>
                     @endif
                 </div>
@@ -94,9 +99,9 @@
                            'ritual-card group relative flex min-h-11 flex-col gap-2 bg-card px-[18px] py-4 text-body no-underline transition-transform duration-300 hover:-translate-y-0.5',
                            'is-current' => $current,
                        ])>
-                        @if ($cardImage = $r->imageUrl('es'))
+                        @if ($cardImage = $r->coverUrl())
                             <span class="relative block">
-                                <img src="{{ $cardImage }}" alt="" loading="lazy" class="ritual-card-img block aspect-[4/5] w-full object-cover shadow-[0_0_0_1px_var(--color-ink)]">
+                                <img src="{{ $cardImage }}" alt="" loading="lazy" @class(['ritual-card-img block w-full object-cover shadow-[0_0_0_1px_var(--color-ink)]', 'aspect-square' => $r->hasCover(), 'aspect-[4/5]' => ! $r->hasCover()])>
                                 <span class="stamp absolute right-2 top-2 bg-paper/85 px-2.5">
                                     <span class="block text-[9px] tracking-[0.4em]">RITUAL</span>
                                     <span class="block font-fell text-[30px] leading-none">{{ $r->number }}</span>

@@ -153,9 +153,13 @@
         @if ($rituals->isNotEmpty() && \App\Models\Setting::enabled('home_show_rituals_grid'))
             <section class="flex flex-col gap-3">
                 <x-site.tag>{{ setting('home_rituals_tag') }}</x-site.tag>
-                <div class="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-3">
+                <div class="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-3">
                     @foreach ($rituals as $r)
                         <a href="{{ route('rituales.show', $r->slug()) }}" class="flex min-h-11 flex-col items-center gap-0.5 border-[3px] border-double border-stamp px-1.5 py-2.5 text-stamp no-underline transition-transform duration-300 hover:-translate-y-0.5">
+                            @if ($cover = $r->coverUrl())
+                                <img src="{{ $cover }}" alt="{{ $r->band }}, {{ $r->album }}" loading="lazy"
+                                     class="ritual-card-img mb-1.5 block aspect-square w-full object-cover shadow-[0_0_0_1px_var(--color-ink)]">
+                            @endif
                             <span class="text-[10px] tracking-[0.35em]">RITUAL</span>
                             <span class="font-fell text-[34px] leading-none">{{ $r->number }}</span>
                             <span class="text-center text-xs">{{ $r->band }}</span>
