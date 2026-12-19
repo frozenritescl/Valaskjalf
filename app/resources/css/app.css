@@ -1,0 +1,320 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+/* Palette and type taken 1:1 from the approved mockup */
+@theme {
+    --font-typewriter: 'Special Elite', 'Courier New', monospace;
+    --font-fraktur: 'UnifrakturMaguntia', serif;
+    --font-fell: 'IM Fell English', serif;
+
+    --color-desk: #3c3b39;
+    --color-paper: #cfcdc8;
+    --color-card: #d8d6d1;
+    --color-ink: #141413;
+    --color-ink-2: #1c1c1b;
+    --color-body: #2b2b29;
+    --color-muted: #55534f;
+    --color-stamp: #3a3a38;
+    --color-bone: #e6e4df;
+    --color-bone-2: #c8c6c1;
+    --color-ash: #a9a7a2;
+    --color-drop: #8f8d89;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        margin: 0;
+        background: var(--color-desk);
+        font-family: var(--font-typewriter);
+        color: var(--color-body);
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    a {
+        color: inherit;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 3px;
+    }
+
+    .on-dark :focus-visible {
+        outline-color: var(--color-bone);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Photocopied sheet the whole site sits on */
+    .sheet {
+        background-color: var(--color-paper);
+        background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.04) 0 1px, transparent 1px 3px);
+        box-shadow: inset 0 0 70px rgb(0 0 0 / 0.45), 0 0 0 1px #000;
+    }
+
+    .tag {
+        display: inline-block;
+        align-self: flex-start;
+        background: var(--color-ink);
+        color: var(--color-bone);
+        font-size: 12px;
+        letter-spacing: 0.25em;
+        padding: 2px 10px;
+        line-height: 1.6;
+    }
+
+    .stamp {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        transform: rotate(-4deg);
+        border: 3px double var(--color-stamp);
+        color: var(--color-stamp);
+        text-align: center;
+    }
+
+    .card {
+        background: var(--color-card);
+        box-shadow: 0 0 0 1px var(--color-body), 3px 3px 0 var(--color-drop);
+    }
+
+    .card-lg {
+        background: var(--color-card);
+        box-shadow: 0 0 0 1px var(--color-ink), 5px 5px 0 var(--color-drop);
+    }
+
+    .tape {
+        position: absolute;
+        width: 110px;
+        height: 26px;
+        background: rgb(170 168 163 / 0.75);
+        pointer-events: none;
+    }
+
+    .year {
+        align-self: flex-start;
+        background: var(--color-ink);
+        color: var(--color-bone);
+        padding: 0 10px;
+        letter-spacing: 0.1em;
+    }
+
+    .page-title {
+        margin: 0;
+        font-family: var(--font-fraktur);
+        font-weight: 400;
+        line-height: 1;
+        color: var(--color-ink);
+        font-size: clamp(48px, 9vw, 72px);
+    }
+
+    .placeholder-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-ink-2);
+        color: var(--color-ash);
+        font-size: 13px;
+        letter-spacing: 0.2em;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 20px;
+        font-size: 14px;
+        letter-spacing: 0.2em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+    .btn-solid {
+        background: var(--color-ink);
+        color: var(--color-bone);
+        border: 2px solid var(--color-ink);
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--color-ink);
+        border: 2px solid var(--color-ink);
+    }
+
+    .btn-thin {
+        background: transparent;
+        color: var(--color-ink);
+        border: 1px solid var(--color-ink);
+        padding: 8px 14px;
+        font-size: 13px;
+        letter-spacing: 0.15em;
+    }
+
+    .btn-light {
+        background: var(--color-bone);
+        color: var(--color-ink);
+        border: none;
+        font-size: 13px;
+    }
+
+    .link-arrow {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--color-ink);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+    }
+
+    .link-arrow:hover {
+        text-decoration: underline;
+    }
+
+    .link-underline {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: flex-end;
+        min-height: 44px;
+        padding: 10px 0 2px;
+        border-bottom: 2px solid var(--color-ink);
+        color: var(--color-ink);
+        font-size: 14px;
+        letter-spacing: 0.15em;
+        text-decoration: none;
+    }
+
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 7px 14px;
+        font-size: 14px;
+        border: 1px solid var(--color-body);
+        background: transparent;
+        color: var(--color-body);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .chip[aria-pressed='true'],
+    .chip[aria-current='true'] {
+        background: var(--color-ink);
+        border-color: var(--color-ink);
+        color: var(--color-bone);
+    }
+
+    .field-label {
+        font-size: 13px;
+        letter-spacing: 0.15em;
+    }
+
+    .field {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 15px;
+        font-family: inherit;
+        background: var(--color-bone);
+        color: var(--color-ink);
+        border: 1px solid var(--color-body);
+        border-radius: 0;
+    }
+
+    .field-error {
+        margin: 0;
+        font-size: 13px;
+        color: #7a1f1a;
+    }
+
+    .empty-state {
+        margin: 0;
+        padding: 22px;
+        border: 1px dashed var(--color-body);
+        color: var(--color-muted);
+        text-align: center;
+    }
+
+    .prose-zine p {
+        margin: 0 0 1em;
+    }
+
+    .prose-zine p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* ---- Frozen style (option B): icy frame, soft snow, ritual cards ---- */
+.fr-frame {
+    border: 10px solid transparent;
+    border-image: linear-gradient(135deg, #f4f8fb, #9fb6c8 30%, #e9f1f7 50%, #7f97aa 75%, #f4f8fb) 1;
+}
+
+.fr-snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+}
+
+/* Pale blue-grey with a faint edge so flakes stay visible over the light paper, not only on dark areas. */
+.fr-flake {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: rgb(232 240 246 / 0.9);
+    box-shadow: 0 0 2px rgb(70 92 112 / 0.45);
+    animation: fr-fall linear infinite;
+    will-change: transform;
+}
+
+@keyframes fr-fall {
+    to { transform: translateY(110vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fr-snow { display: none; }
+}
+
+/* Thinner frame on phones so it does not eat the content width. */
+@media (max-width: 639px) {
+    .fr-frame { border-width: 5px; }
+}
+
+.ritual-card {
+    box-shadow: 0 0 0 1px var(--color-body), 0 6px 0 -2px #b9ccdb;
+}
+
+.ritual-card.is-current {
+    box-shadow: 0 0 0 3px var(--color-ink), 0 6px 0 -2px #b9ccdb;
+}
+
+.ritual-card-img {
+    filter: grayscale(1);
+    transition: filter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ritual-card:hover .ritual-card-img,
+.ritual-card:focus-visible .ritual-card-img {
+    filter: none;
+}

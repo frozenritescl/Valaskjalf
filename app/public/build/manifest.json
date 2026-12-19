@@ -1,0 +1,33 @@
+{
+  "_fonts-Bv4kRRwq.css": {
+    "file": "assets/fonts-Bv4kRRwq.css",
+    "src": "_fonts-Bv4kRRwq.css"
+  },
+  "_im-fell-english-400-normal-BhowGHCQ.woff2": {
+    "file": "assets/im-fell-english-400-normal-BhowGHCQ.woff2",
+    "src": "_im-fell-english-400-normal-BhowGHCQ.woff2"
+  },
+  "_special-elite-400-normal-YjDd9tmf.woff2": {
+    "file": "assets/special-elite-400-normal-YjDd9tmf.woff2",
+    "src": "_special-elite-400-normal-YjDd9tmf.woff2"
+  },
+  "_unifrakturmaguntia-400-normal-ColWi6tl.woff2": {
+    "file": "assets/unifrakturmaguntia-400-normal-ColWi6tl.woff2",
+    "src": "_unifrakturmaguntia-400-normal-ColWi6tl.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DlGZobyv.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-C9mfBbcn.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

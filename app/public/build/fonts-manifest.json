@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "style": {
+    "file": "assets/fonts-Bv4kRRwq.css",
+    "familyStyles": {
+      "typewriter": "@font-face {\n  font-family: \"Special Elite\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/special-elite-400-normal-YjDd9tmf.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n\n@font-face {\n  font-family: \"Special Elite fallback\";\n  src: local(\"Arial\");\n  ascent-override: 59.40%;\n  descent-override: 25.08%;\n  line-gap-override: 0.00%;\n  size-adjust: 118.36%;\n}\n\n.font-typewriter {\n  font-family: var(--font-typewriter);\n}",
+      "fraktur": "@font-face {\n  font-family: \"UnifrakturMaguntia\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/unifrakturmaguntia-400-normal-ColWi6tl.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n\n@font-face {\n  font-family: \"UnifrakturMaguntia fallback\";\n  src: local(\"Arial\");\n  ascent-override: 87.25%;\n  descent-override: 27.85%;\n  line-gap-override: 0.00%;\n  size-adjust: 89.93%;\n}\n\n.font-fraktur {\n  font-family: var(--font-fraktur);\n}",
+      "fell": "@font-face {\n  font-family: \"IM Fell English\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/build/assets/im-fell-english-400-normal-BhowGHCQ.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n\n@font-face {\n  font-family: \"IM Fell English fallback\";\n  src: local(\"Arial\");\n  ascent-override: 96.39%;\n  descent-override: 38.68%;\n  line-gap-override: 0.00%;\n  size-adjust: 93.92%;\n}\n\n.font-fell {\n  font-family: var(--font-fell);\n}"
+    },
+    "variables": {
+      "typewriter": "--font-typewriter: \"Special Elite\", \"Special Elite fallback\", Courier New, monospace;",
+      "fraktur": "--font-fraktur: \"UnifrakturMaguntia\", \"UnifrakturMaguntia fallback\", serif;",
+      "fell": "--font-fell: \"IM Fell English\", \"IM Fell English fallback\", serif;"
+    }
+  },
+  "preloads": [
+    {
+      "alias": "typewriter",
+      "family": "Special Elite",
+      "weight": 400,
+      "style": "normal",
+      "file": "assets/special-elite-400-normal-YjDd9tmf.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": "anonymous"
+    },
+    {
+      "alias": "fraktur",
+      "family": "UnifrakturMaguntia",
+      "weight": 400,
+      "style": "normal",
+      "file": "assets/unifrakturmaguntia-400-normal-ColWi6tl.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": "anonymous"
+    },
+    {
+      "alias": "fell",
+      "family": "IM Fell English",
+      "weight": 400,
+      "style": "normal",
+      "file": "assets/im-fell-english-400-normal-BhowGHCQ.woff2",
+      "as": "font",
+      "type": "font/woff2",
+      "crossorigin": "anonymous"
+    }
+  ],
+  "families": {
+    "typewriter": {
+      "family": "Special Elite",
+      "variable": "--font-typewriter",
+      "fallbackFamily": "Special Elite fallback",
+      "fallbacks": [
+        "Courier New",
+        "monospace"
+      ],
+      "variants": {
+        "400:normal": {
+          "files": [
+            {
+              "file": "assets/special-elite-400-normal-YjDd9tmf.woff2",
+              "format": "woff2",
+              "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+            }
+          ]
+        }
+      }
+    },
+    "fraktur": {
+      "family": "UnifrakturMaguntia",
+      "variable": "--font-fraktur",
+      "fallbackFamily": "UnifrakturMaguntia fallback",
+      "fallbacks": [
+        "serif"
+      ],
+      "variants": {
+        "400:normal": {
+          "files": [
+            {
+              "file": "assets/unifrakturmaguntia-400-normal-ColWi6tl.woff2",
+              "format": "woff2",
+              "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+            }
+          ]
+        }
+      }
+    },
+    "fell": {
+      "family": "IM Fell English",
+      "variable": "--font-fell",
+      "fallbackFamily": "IM Fell English fallback",
+      "fallbacks": [
+        "serif"
+      ],
+      "variants": {
+        "400:normal": {
+          "files": [
+            {
+              "file": "assets/im-fell-english-400-normal-BhowGHCQ.woff2",
+              "format": "woff2",
+              "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

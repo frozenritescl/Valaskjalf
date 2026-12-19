@@ -1,0 +1,71 @@
+@font-face {
+  font-family: "Special Elite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/build/assets/special-elite-400-normal-YjDd9tmf.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Special Elite fallback";
+  src: local("Arial");
+  ascent-override: 59.40%;
+  descent-override: 25.08%;
+  line-gap-override: 0.00%;
+  size-adjust: 118.36%;
+}
+
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/build/assets/unifrakturmaguntia-400-normal-ColWi6tl.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "UnifrakturMaguntia fallback";
+  src: local("Arial");
+  ascent-override: 87.25%;
+  descent-override: 27.85%;
+  line-gap-override: 0.00%;
+  size-adjust: 89.93%;
+}
+
+@font-face {
+  font-family: "IM Fell English";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/build/assets/im-fell-english-400-normal-BhowGHCQ.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IM Fell English fallback";
+  src: local("Arial");
+  ascent-override: 96.39%;
+  descent-override: 38.68%;
+  line-gap-override: 0.00%;
+  size-adjust: 93.92%;
+}
+
+:root {
+  --font-typewriter: "Special Elite", "Special Elite fallback", Courier New, monospace;
+  --font-fraktur: "UnifrakturMaguntia", "UnifrakturMaguntia fallback", serif;
+  --font-fell: "IM Fell English", "IM Fell English fallback", serif;
+}
+
+.font-typewriter {
+  font-family: var(--font-typewriter);
+}
+
+.font-fraktur {
+  font-family: var(--font-fraktur);
+}
+
+.font-fell {
+  font-family: var(--font-fell);
+}
